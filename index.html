@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Một sào ruộng</title>
+<meta name="claude:search" content="Game mô phỏng trồng lúa nước ở đồng bằng Bắc Bộ, đồ họa pixel, chơi dọc trên điện thoại. Người chơi làm đất, gieo mạ, cấy, bón phân, giữ nước, gặt và bán thóc, đồng thời lo chi tiêu gia đình bằng tiền Việt và mua máy. Farming simulation, rice growing tycoon.">
+<meta name="theme-color" content="#4a2f1c">
+<meta name="description" content="Anh IT về tập làm ruộng. Game trồng lúa Bắc Bộ, chơi ngay trên điện thoại.">
+<meta property="og:url" content="https://tatho-97.github.io/mot-sao-ruong/">
+<meta property="og:image" content="https://tatho-97.github.io/mot-sao-ruong/assets/og_1200x630.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Một sào ruộng">
+<meta property="og:description" content="Anh IT về tập làm ruộng. Bạn có nắm vững quy trình cấy lúa không?">
+<link rel="icon" href="assets/icon_192.png">
+<link rel="apple-touch-icon" href="assets/icon_192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=VT323&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <div class="when"><b id="date">–</b><span id="phase">–</span></div>
+    <button id="cash" class="stat" data-sheet="home"><i>Tiền</i><b>–</b></button>
+    <button id="labor" class="stat" data-sheet="home"><i>Ngày công</i><b>–</b></button>
+  </header>
+  <div id="grow" aria-hidden="true"><i></i></div>
+  <main id="stage">
+    <canvas id="view" aria-label="Nhà và ruộng. Chạm vào ruộng, mương, sân hoặc nhà để mở bảng tương ứng."></canvas>
+    <div id="chips"></div>
+    <button id="ask" data-sheet="guide" aria-label="Hỏi bác Điền"><i class="face"></i><span>Hỏi bác</span></button>
+  </main>
+  <div id="speed" role="group" aria-label="Tốc độ thời gian">
+    <button data-speed="0">Dừng</button><button data-speed="1">Chạy</button><button data-speed="4">Nhanh</button>
+  </div>
+  <section id="tasks" aria-label="Việc cần làm"></section>
+  <nav id="nav">
+    <button data-sheet="field"><span data-icon="rice"></span>Ruộng</button>
+    <button data-sheet="stock"><span data-icon="sack"></span>Kho, chợ</button>
+    <button data-sheet="shop"><span data-icon="hoe"></span>Mua sắm</button>
+    <button data-sheet="home"><span data-icon="bowl"></span>Gia đình</button>
+    <button data-sheet="book"><span data-icon="bag"></span>Sổ sách</button>
+  </nav>
+</div>
+<div id="shade" hidden></div>
+<section id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <header><h2 id="sheetTitle"></h2><button id="tip" aria-label="Giải thích" aria-pressed="false">?</button><button id="close">Đóng</button></header>
+  <div id="sheetBody"></div>
+</section>
+<section id="talk" role="dialog" aria-modal="true" aria-labelledby="talkName" hidden>
+  <div class="box">
+    <i class="face" id="talkFace"></i>
+    <header><h2 id="talkName">Bác Điền</h2><span id="talkTitle"></span><output id="talkCount"></output></header>
+    <p id="talkText" aria-live="polite"></p>
+    <div id="talkPick"></div>
+    <footer><button id="talkSkip" class="link"></button><button id="talkBack" class="btn alt">Câu trước</button><button id="talkNext" class="btn"></button></footer>
+  </div>
+</section>
+<section id="play" role="dialog" aria-modal="true" aria-labelledby="playTitle" hidden>
+  <header><h2 id="playTitle"></h2><button id="playSkip">Bỏ qua</button></header>
+  <p id="playHint"></p>
+  <canvas id="playView"></canvas>
+</section>
+<div id="toasts" role="status"></div>
+<div id="boot"><h1>Một sào ruộng</h1><p id="bootText">Đang tải…</p></div>
+<script>
+  // Trình duyệt quá cũ không chạy được module: báo rõ thay vì màn hình trắng.
+  setTimeout(function () { if (!window.__gameReady) document.getElementById('bootText').textContent = 'Chưa mở được game. Hãy cập nhật trình duyệt rồi tải lại trang.'; }, 15000);
+</script>
+<script type="module" src="src/ui/main.js"></script>
+</body>
+</html>

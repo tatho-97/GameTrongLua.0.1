@@ -1,0 +1,191 @@
+{
+  "_readme": "Moi so la {value, unit, source, confidence}. source tro vao muc sources. confidence: high = doc duoc nguon; medium = chi thay trong tom tat tim kiem hoac suy ra tu nguon; low = uoc luong, can nguoi lam ruong kiem tra; design = so thiet ke cua game. Tien: dong. Dien tich: sao Bac Bo = 360 m2. Gia co dinh theo nam 2026, khong lam phat.",
+  "sources": {
+    "nso2024": { "title": "Khao sat muc song dan cu 2024", "url": "https://www.nso.gov.vn/?p=56601" },
+    "hungyen2026": { "title": "Hung Yen thu hoach vu He Thu 2026", "url": "https://nongnghiephuuco.vn/hung-yen-hoi-ha-thu-hoach-vu-he-thu-2026-17564.html" },
+    "vcci2026": { "title": "San xuat lua giam phat thai, 3/2026", "url": "https://vcci.com.vn/tin-tuc/san-xuat-lua-giam-phat-thai-thay-doi-tu-nhung-canh-dong-bac-bo" },
+    "phanbon2026": { "title": "Gia phan bon 8/5/2026 (quy theo bao 50 kg, nguon khong ghi co bao)", "url": "https://baohatinh.vn/tv/gia-phan-bon-hom-nay-8-5-2026-ure-ca-mau-on-dinh-675-000d-bao-39698.html" },
+    "timkiem": { "title": "Tom tat tim kiem bao Hung Yen/Thai Binh, chua doc duoc bai goc", "url": null },
+    "vit2006": { "title": "Nong dan DBSCL nuoi vit cuu lua (50-100 vit con/ha), 2006", "url": "https://www.rfa.org/vietnamese/in_depth/Ducks_raise_help_fighting_BrownBugs_epidemic_in_the_MekongDelta-20061130.html" },
+    "vitcantho": { "title": "Thi nghiem lua - vit, DH Can Tho (tha 9 den 44 ngay sau cay), chi doc tom tat", "url": "https://ctujsvn.ctu.edu.vn/index.php/ctujsvn/article/download/601/3218" },
+    "nhandan2026": { "title": "Sinh vien can 4-6 trieu/thang sinh hoat toi thieu, chua ke hoc phi, chi doc tom tat", "url": "https://nhandan.vn/giu-nhip-song-trong-vong-xoay-chi-phi-post956875.html" },
+    "estimate": { "title": "Uoc luong, chua co nguon", "url": null },
+    "design": { "title": "So thiet ke de can bang game", "url": null }
+  },
+  "start": {
+    "cash": { "value": 15000000, "unit": "d", "source": "design", "confidence": "design" },
+    "ownSao": { "value": 5, "unit": "sao", "source": "design", "confidence": "design" },
+    "maxSao": { "value": 100, "unit": "sao", "source": "design", "confidence": "design" },
+    "rentOfferPerSeason": { "value": 10, "unit": "sao moi vu", "source": "design", "confidence": "design" },
+    "morale": { "value": 60, "unit": "0-100", "source": "design", "confidence": "design" }
+  },
+  "labor": {
+    "perMonth": { "value": 25, "unit": "cong", "source": "estimate", "confidence": "low" },
+    "land": { "value": 2.5, "unit": "cong/sao", "source": "estimate", "confidence": "low" },
+    "transplant": { "value": 1.25, "unit": "cong/sao", "source": "vcci2026", "confidence": "medium" },
+    "harvest": { "value": 1.5, "unit": "cong/sao, gom tuot", "source": "estimate", "confidence": "low" },
+    "fertilize": { "value": 0.15, "unit": "cong/sao/lan, du kien 3 lan", "source": "estimate", "confidence": "low" },
+    "weed": { "value": 0.2, "unit": "cong/sao/lan, du kien 2 lan", "source": "estimate", "confidence": "low" },
+    "spray": { "value": 0.075, "unit": "cong/sao/lan, du kien 2 lan", "source": "estimate", "confidence": "low" },
+    "dryPer100kg": { "value": 0.15, "unit": "cong/100 kg tuoi", "source": "estimate", "confidence": "low" }
+  },
+  "hire": {
+    "landMachine": { "value": 175000, "unit": "d/sao", "source": "hungyen2026", "confidence": "medium" },
+    "transplantHand": { "value": 500000, "unit": "d/sao", "source": "timkiem", "confidence": "medium" },
+    "transplantMachine": { "value": 320000, "unit": "d/sao, gom ma", "source": "timkiem", "confidence": "medium" },
+    "harvestMachine": { "value": 170000, "unit": "d/sao", "source": "timkiem", "confidence": "low" },
+    "carePerCong": { "value": 200000, "unit": "d/cong", "source": "estimate", "confidence": "low" },
+    "machineSaoPerDay": { "value": 20, "unit": "sao/ngay", "source": "estimate", "confidence": "low" },
+    "handSaoPerDay": { "value": 8, "unit": "sao/ngay", "source": "estimate", "confidence": "low" }
+  },
+  "inputs": {
+    "seed": { "value": 50000, "unit": "d/sao", "source": "estimate", "confidence": "low" },
+    "waterFee": { "value": 30000, "unit": "d/sao/vu", "source": "estimate", "confidence": "low" },
+    "spray": { "value": 50000, "unit": "d/sao/lan", "source": "estimate", "confidence": "low" },
+    "rent": { "value": 100000, "unit": "d/sao/vu", "source": "estimate", "confidence": "low" },
+    "price": {
+      "n": { "value": 13500, "unit": "d/kg ure", "source": "phanbon2026", "confidence": "medium" },
+      "p": { "value": 6100, "unit": "d/kg lan supe", "source": "phanbon2026", "confidence": "medium" },
+      "k": { "value": 11200, "unit": "d/kg kali", "source": "phanbon2026", "confidence": "medium" }
+    },
+    "need": {
+      "n": { "value": 8, "unit": "kg/sao", "source": "estimate", "confidence": "low" },
+      "p": { "value": 18, "unit": "kg/sao", "source": "estimate", "confidence": "low" },
+      "k": { "value": 6, "unit": "kg/sao", "source": "estimate", "confidence": "low" }
+    }
+  },
+  "varieties": {
+    "thuong": {
+      "yieldMul": { "value": 1, "unit": "x", "source": "design", "confidence": "design" },
+      "priceAdd": { "value": 0, "unit": "d/kg", "source": "design", "confidence": "design" },
+      "pestMul": { "value": 1, "unit": "x", "source": "design", "confidence": "design" }
+    },
+    "thom": {
+      "yieldMul": { "value": 0.9, "unit": "x", "source": "estimate", "confidence": "low" },
+      "priceAdd": { "value": 1000, "unit": "d/kg", "source": "estimate", "confidence": "low" },
+      "pestMul": { "value": 1.3, "unit": "x", "source": "estimate", "confidence": "low" }
+    }
+  },
+  "seasons": {
+    "xuan": {
+      "potential": { "value": 230, "unit": "kg tuoi/sao", "source": "estimate", "confidence": "low" },
+      "open": { "value": 19, "unit": "ngay trong nam 0-359", "source": "estimate", "confidence": "low" },
+      "idealFrom": { "value": 40, "unit": "ngay", "source": "estimate", "confidence": "low" },
+      "idealTo": { "value": 60, "unit": "ngay", "source": "estimate", "confidence": "low" },
+      "lastTransplant": { "value": 85, "unit": "ngay", "source": "estimate", "confidence": "low" },
+      "duration": { "value": 115, "unit": "ngay sau cay", "source": "estimate", "confidence": "low" },
+      "seedlingDays": { "value": 20, "unit": "ngay", "source": "estimate", "confidence": "low" },
+      "close": { "value": 174, "unit": "ngay chot so", "source": "design", "confidence": "design" },
+      "priceMul": { "value": 1, "unit": "x", "source": "design", "confidence": "design" }
+    },
+    "mua": {
+      "potential": { "value": 190, "unit": "kg tuoi/sao", "source": "estimate", "confidence": "low" },
+      "open": { "value": 150, "unit": "ngay trong nam 0-359", "source": "estimate", "confidence": "low" },
+      "idealFrom": { "value": 172, "unit": "ngay", "source": "estimate", "confidence": "low" },
+      "idealTo": { "value": 192, "unit": "ngay", "source": "estimate", "confidence": "low" },
+      "lastTransplant": { "value": 215, "unit": "ngay", "source": "estimate", "confidence": "low" },
+      "duration": { "value": 95, "unit": "ngay sau cay", "source": "estimate", "confidence": "low" },
+      "seedlingDays": { "value": 15, "unit": "ngay", "source": "estimate", "confidence": "low" },
+      "close": { "value": 330, "unit": "ngay chot so", "source": "design", "confidence": "design" },
+      "priceMul": { "value": 1.04, "unit": "x", "source": "design", "confidence": "design" }
+    }
+  },
+  "market": {
+    "fresh": { "value": 7500, "unit": "d/kg", "source": "timkiem", "confidence": "medium" },
+    "freshMin": { "value": 6500, "unit": "d/kg", "source": "design", "confidence": "design" },
+    "freshMax": { "value": 8500, "unit": "d/kg", "source": "design", "confidence": "design" },
+    "dry": { "value": 9000, "unit": "d/kg", "source": "estimate", "confidence": "low" },
+    "rice": { "value": 17000, "unit": "d/kg", "source": "estimate", "confidence": "low" },
+    "offSeasonRise": { "value": 0.08, "unit": "ty le, sau 3 thang", "source": "estimate", "confidence": "low" },
+    "dryingYield": { "value": 0.87, "unit": "kho/tuoi", "source": "estimate", "confidence": "medium" },
+    "millingYield": { "value": 0.65, "unit": "gao/thoc kho", "source": "estimate", "confidence": "medium" },
+    "branYield": { "value": 0.08, "unit": "cam/thoc kho", "source": "estimate", "confidence": "low" },
+    "branPrice": { "value": 7000, "unit": "d/kg", "source": "estimate", "confidence": "low" },
+    "millingFee": { "value": 500, "unit": "d/kg thoc", "source": "estimate", "confidence": "low" },
+    "riceDemandStart": { "value": 50, "unit": "kg/thang", "source": "design", "confidence": "design" },
+    "riceDemandMax": { "value": 400, "unit": "kg/thang", "source": "design", "confidence": "design" },
+    "riceDemandGrowth": { "value": 5, "unit": "kg/thang khi ban het", "source": "design", "confidence": "design" },
+    "storageLoss": { "value": 0.01, "unit": "moi thang", "source": "estimate", "confidence": "low" },
+    "yardKg": { "value": 600, "unit": "kg tuoi phoi cung luc", "source": "design", "confidence": "design" },
+    "storeKg": { "value": 800, "unit": "kg thoc kho", "source": "design", "confidence": "design" }
+  },
+  "household": {
+    "people": { "value": 4, "unit": "nguoi", "source": "nso2024", "confidence": "medium" },
+    "riceKgPerPerson": { "value": 7.1, "unit": "kg gao/thang", "source": "nso2024", "confidence": "high" },
+    "yearTotalCheck": { "value": 120000000, "unit": "d/nam = 2,5 trieu x 4 x 12", "source": "nso2024", "confidence": "high" },
+    "food": { "value": 5000000, "unit": "d/thang, gom gao", "source": "estimate", "confidence": "medium" },
+    "utilities": { "value": 1000000, "unit": "d/thang", "source": "estimate", "confidence": "low" },
+    "transport": { "value": 7000000, "unit": "d/nam", "source": "estimate", "confidence": "low" },
+    "education": { "value": 19000000, "unit": "d/nam cho 2 con", "source": "nso2024", "confidence": "high" },
+    "medical": { "value": 6000000, "unit": "d/nam, ky vong", "source": "estimate", "confidence": "low" },
+    "ceremony": { "value": 6000000, "unit": "d/nam, ky vong", "source": "estimate", "confidence": "low" },
+    "ceremonyEach": { "value": 500000, "unit": "d/dam", "source": "estimate", "confidence": "low" },
+    "tet": { "value": 6000000, "unit": "d/nam", "source": "estimate", "confidence": "low" },
+    "clothesHome": { "value": 4000000, "unit": "d/nam", "source": "estimate", "confidence": "low" },
+    "spouseWage": { "value": 9000000, "unit": "d/thang", "source": "estimate", "confidence": "low" },
+    "oddJobWage": { "value": 350000, "unit": "d/cong", "source": "vcci2026", "confidence": "medium" },
+    "oddJobsByMonth": { "value": [3, 4, 2, 2, 2, 5, 5, 2, 2, 5, 4, 4], "unit": "cong, tong 40/nam", "source": "design", "confidence": "design" },
+    "ceremonyByMonth": { "value": [0.12, 0.08, 0.1, 0.05, 0.03, 0.03, 0.02, 0.05, 0.08, 0.14, 0.15, 0.15], "unit": "ty trong", "source": "estimate", "confidence": "low" },
+    "educationByMonth": { "value": [7, 0, 0, 0, 0, 0, 0, 6, 6, 0, 0, 0], "unit": "phan cua 19", "source": "estimate", "confidence": "low" }
+  },
+  "loan": {
+    "rateYear": { "value": 0.09, "unit": "moi nam", "source": "estimate", "confidence": "low" },
+    "unsecured": { "value": 20000000, "unit": "d", "source": "design", "confidence": "design" },
+    "assetShare": { "value": 0.6, "unit": "x gia ban lai", "source": "design", "confidence": "design" },
+    "dueShare": { "value": 0.25, "unit": "goc phai tra moi vu", "source": "design", "confidence": "design" }
+  },
+  "climate": {
+    "rainMm": { "value": [20, 25, 45, 90, 190, 240, 290, 320, 260, 130, 45, 20], "unit": "mm/thang, xap xi Ha Noi", "source": "estimate", "confidence": "medium" },
+    "rainDays": { "value": [8, 11, 15, 13, 14, 15, 16, 17, 14, 9, 6, 6], "unit": "ngay/thang, xap xi", "source": "estimate", "confidence": "medium" },
+    "stormsPerYear": { "value": 0.8, "unit": "con bao anh huong truc tiep", "source": "design", "confidence": "low" }
+  },
+  "assets": {
+    "good_tools": { "name": "Bộ cuốc, liềm, cào tốt", "tier": 1, "price": { "value": 300000, "unit": "d", "source": "estimate", "confidence": "low" }, "laborMul": 0.88 },
+    "sprayer": { "name": "Bình phun đeo lưng", "tier": 1, "price": { "value": 500000, "unit": "d", "source": "estimate", "confidence": "low" }, "sprayEff": 0.92 },
+    "pump": { "name": "Máy bơm nhỏ", "tier": 2, "price": { "value": 3000000, "unit": "d", "source": "estimate", "confidence": "low" }, "fuel": 3000 },
+    "brick_yard": { "name": "Sân gạch", "tier": 2, "price": { "value": 8000000, "unit": "d", "source": "estimate", "confidence": "low" }, "yardKg": 4000 },
+    "granary": { "name": "Kho thóc", "tier": 2, "price": { "value": 15000000, "unit": "d", "source": "estimate", "confidence": "low" }, "storeKg": 15000, "storageLoss": 0.005 },
+    "thresher": { "name": "Máy tuốt", "tier": 2, "price": { "value": 6000000, "unit": "d", "source": "estimate", "confidence": "low" }, "harvestLabor": 1.1 },
+    "tractor": { "name": "Máy cày tay cũ", "tier": 3, "price": { "value": 25000000, "unit": "d", "source": "estimate", "confidence": "low" }, "task": "land", "fuel": 35000, "labor": 0.125, "customers": 40, "windows": [[19, 60], [155, 190]] },
+    "rice_mill": { "name": "Máy xay xát nhỏ", "tier": 3, "price": { "value": 20000000, "unit": "d", "source": "estimate", "confidence": "low" }, "power": 120, "customerKgMonth": 2000, "laborPerTon": 1 },
+    "transplanter": { "name": "Máy cấy", "tier": 4, "price": { "value": 90000000, "unit": "d", "source": "estimate", "confidence": "low" }, "task": "transplant", "fuel": 110000, "labor": 0.1, "customers": 60, "windows": [[35, 65], [168, 195]] },
+    "combine": { "name": "Máy gặt nhỏ", "tier": 4, "price": { "value": 280000000, "unit": "d", "source": "estimate", "confidence": "low" }, "task": "harvest", "fuel": 40000, "labor": 0.066, "customers": 250, "windows": [[148, 176], [262, 292]] }
+  },
+  "ducks": {
+    "count": { "value": 20, "unit": "con/dan; khoang 4 con/sao voi 5 sao", "source": "vit2006", "confidence": "medium" },
+    "price": { "value": 35000, "unit": "d/con, vit con 3 tuan", "source": "estimate", "confidence": "low" },
+    "feedDay": { "value": 900, "unit": "d/con/ngay, tha dong con mot nua", "source": "estimate", "confidence": "low" },
+    "labor": { "value": 0.03, "unit": "cong/ngay", "source": "estimate", "confidence": "low" },
+    "sell": { "value": 110000, "unit": "d/con", "source": "estimate", "confidence": "low" },
+    "sellDays": { "value": 60, "unit": "ngay nuoi", "source": "estimate", "confidence": "low" },
+    "survive": { "value": 0.9, "unit": "ty le song", "source": "estimate", "confidence": "low" },
+    "from": { "value": 0.08, "unit": "phan vu; ~9 ngay sau cay", "source": "vitcantho", "confidence": "medium" },
+    "to": { "value": 0.6, "unit": "phan vu; bat dau tro phai lua len", "source": "vitcantho", "confidence": "medium" }
+  },
+  "buffalo": {
+    "price": { "value": 12000000, "unit": "d, nghe", "source": "estimate", "confidence": "low" },
+    "grown": { "value": 20000000, "unit": "d, trau truong thanh", "source": "estimate", "confidence": "low" },
+    "growDays": { "value": 720, "unit": "ngay toi luc cay duoc", "source": "estimate", "confidence": "low" },
+    "valueDays": { "value": 1080, "unit": "ngay toi luc dat gia cao nhat", "source": "estimate", "confidence": "low" },
+    "feedMonth": { "value": 100000, "unit": "d/thang", "source": "estimate", "confidence": "low" },
+    "laborMonth": { "value": 2, "unit": "cong/thang, Bin chan do", "source": "estimate", "confidence": "low" },
+    "ploughLabor": { "value": 0.8, "unit": "cong/sao", "source": "estimate", "confidence": "low" },
+    "manureKg": { "value": 5, "unit": "kg dam quy doi moi vu cho ca ruong", "source": "estimate", "confidence": "low" }
+  },
+  "rats": {
+    "maxLoss": { "value": 0.03, "unit": "ty le thoc mat nhieu nhat", "source": "design", "confidence": "design" },
+    "huntCut": { "value": 0.8, "unit": "phan giam khi bat gioi", "source": "design", "confidence": "design" }
+  },
+  "college": {
+    "first": { "value": 20000000, "unit": "d, nhap hoc, hoc phi ky dau, phong tro", "source": "nhandan2026", "confidence": "low" },
+    "month": { "value": 1000000, "unit": "d/thang gui them; thap hon chi phi that 4-6 trieu, phan con lai la vay sinh vien va lam them", "source": "design", "confidence": "design" }
+  },
+  "assetRules": {
+    "supportShare": { "value": 0.3, "unit": "x gia may bac 4, khi dang lam tu supportMinSao tro len", "source": "vcci2026", "confidence": "low", "note": "Hai Phong ho tro toi da 300 trieu/may; ty le 30% la so thiet ke" },
+    "supportMinSao": { "value": 30, "unit": "sao", "source": "design", "confidence": "design" },
+    "repairYear": { "value": 0.055, "unit": "x gia moi nam", "source": "estimate", "confidence": "low" },
+    "resaleStart": { "value": 0.7, "unit": "x gia", "source": "estimate", "confidence": "low" },
+    "resaleDropYear": { "value": 0.03, "unit": "moi nam", "source": "estimate", "confidence": "low" },
+    "resaleMin": { "value": 0.5, "unit": "x gia", "source": "estimate", "confidence": "low" }
+  }
+}

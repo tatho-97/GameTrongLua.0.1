@@ -1,0 +1,16 @@
+{
+  "name": "Một sào ruộng",
+  "short_name": "Một sào ruộng",
+  "description": "Game trồng lúa nước ở đồng bằng Bắc Bộ",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#33200f",
+  "theme_color": "#4a2f1c",
+  "icons": [
+    { "src": "assets/icon_192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon_512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
